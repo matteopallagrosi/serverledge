@@ -29,6 +29,8 @@ func Run(p Policy) {
 	node.LocalResources.Init()
 	log.Printf("Current resources: %v\n", &node.LocalResources)
 
+	node.StartResourceLogger(5 * time.Second)
+
 	container.InitDockerContainerFactory()
 
 	//janitor periodically remove expired warm container
